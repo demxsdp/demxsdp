@@ -1,0 +1,53 @@
+DI KOTA INI — SKILL ISSUE
+Naskah voice-over / dialog (Bahasa Indonesia) — siap untuk ElevenLabs
+=====================================================================
+
+Satu pengisi suara untuk semua peran. Bedakan karakter lewat nada, bukan efek.
+Tempo: santai-polos untuk narasi Manamas; jangan dipercepat berlebihan.
+Total target: ±55 detik bicara di dalam film 58 detik.
+
+Petunjuk ElevenLabs (disarankan):
+  - Model multibahasa, Stability ±45, Similarity ±75, Style ±20.
+  - Render SETIAP BARIS sebagai file terpisah ATAU satu file utuh dengan jeda
+    ±0,4 dtk antar baris (skrip conform memotong sesuai EDL).
+  - Ekspor WAV/MP3 44,1–48 kHz, mono.
+  - Tanpa musik, tanpa efek, tanpa reverb.
+
+Kode   Scene  Peran      Waktu film (perkiraan)  Teks
+------ -----  ---------  ----------------------  ------------------------------------------------------------
+c01a   S01    NARATOR    00.30 – 02.88  Di kota ini, semua orang jago main game.
+c01b   S01    NARATOR    03.03 – 03.83  Kecuali aku.                         (jeda komedi, datar)
+c01c   S01    NARATOR    03.98 – 06.99  Tapi entah kenapa, aku punya keberuntungan yang luar biasa.
+c02a   S02    NARATOR    07.20 – 08.89  Hari ini aku lagi gabut di kamar,
+c02b   S02    NARATOR    08.98 – 10.76  sambil ngajarin bola cara bergelinding.   (serius, polos)
+c03a   S03    NARATOR    11.00 – 12.80  Tiba-tiba Manazi nge-DM aku.
+c03b   S03    MANAZI     12.94 – 13.70  Oy, Manamas!                          (percaya diri, keras)
+c03c   S03    MANAZI     13.77 – 14.82  Sini masuk voice Discord!
+c04a   S04    MANAMAS    15.01 – 15.64  Apa, Zi?
+c04b   S04    MANAZI     15.75 – 16.37  Gas Valo, yuk!
+c04c   S04    MANAMAS    16.49 – 17.64  Tapi aku kan noob.                    (ragu)
+c04d   S04    MANAZI     17.74 – 19.38  Gapapa, santai.
+c05a   S05    NARATOR    19.56 – 20.76  Terus Manabud muncul.
+c05b   S05    MANABUD    20.85 – 22.39  Waduh, Valo kah? Ikut!                (ceria, cepat)
+c05c   S05    NARATOR    22.51 – 23.60  Manaceng juga datang.
+c05d   S05    MANACENG   23.69 – 25.69  Minus satu nih, ajak Manandra aja!    (serius, analitis)
+c06a   S06    NARATOR    25.93 – 27.58  Awalnya kami cuma main santai.
+c06b   S06    NARATOR    27.67 – 32.12  Tapi entah bagaimana, lima pertandingan kemudian kami sudah berada di final turnamen.
+c07a   S07    NARATOR    32.31 – 33.07  Aneh banget.
+c07b   S07    NARATOR    33.18 – 36.32  Setiap kali aku mau nembak, musuhnya udah mati duluan ditembak temanku.
+c08a   S08    NARATOR    36.49 – 39.28  Pas musuh mau nembak aku, tiba-tiba internetnya putus.
+c09a   S09    NARATOR    39.67 – 43.76  Bahkan di ronde terakhir, aku salah pencet tombol, malah berhasil menjinakkan Spike.
+c10a   S10    NARATOR    44.27 – 45.65  Akhirnya kami juara.
+c10b   S10    NARATOR    45.77 – 49.25  Dan selama turnamen, statistikku adalah nol kill, nol death.
+c11a   S11    NARATOR    49.49 – 51.59  Kata orang, keberuntungan bukanlah skill.
+c11b   S11    NARATOR    51.75 – 52.83  Ya, aku setuju.                       (tulus, mengangguk)
+c11c   S11    NARATOR    52.95 – 56.10  Makanya sampai sekarang aku masih ngajarin bola bergelinding.
+                                        (lalu HENING ±1,5 dtk — jeda komedi — potong ke hitam)
+
+Catatan:
+  * Waktu di atas berasal dari rekaman yang disertakan (voiceover_source.mp3),
+    dipercepat 10% (atempo 1.1, tanpa perubahan pitch) dan jeda antar-baris
+    dipadatkan agar film tepat 58,000 detik.
+  * Manandra tidak berdialog (karakter "kalem").
+  * Jika rekaman baru terlalu panjang, PERSINGKAT TEKS — jangan mempercepat
+    suara melebihi ±1.12x.
