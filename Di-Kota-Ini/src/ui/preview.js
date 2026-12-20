@@ -32,7 +32,7 @@ export class PreviewUI {
     const $ = this.$;
     const sel = $('sceneSel');
     SCENES.forEach((s) => { const o = document.createElement('option'); o.value = s.num; o.textContent = `${s.id} · ${s.title} (${fmtTime(s.start)})`; sel.appendChild(o); });
-    sel.onchange = () => this.seek(SCENES[sel.value - 1].start);
+    sel.onchange = () => this.seek(Math.ceil(SCENES[sel.value - 1].start * FPS - 1e-6) / FPS);
     const marks = $('marks');
     SCENES.forEach((s) => { const i = document.createElement('i'); i.style.left = (s.start / DURATION) * 100 + '%'; i.title = s.title; marks.appendChild(i); });
     $('scrub').max = TOTAL_FRAMES - 1;
@@ -70,7 +70,7 @@ export class PreviewUI {
   jumpScene(d) {
     const cur = sceneAt(this.t);
     const n = Math.min(SCENES.length, Math.max(1, cur.num + d));
-    this.seek(SCENES[n - 1].start);
+    this.seek(Math.ceil(SCENES[n - 1].start * FPS - 1e-6) / FPS); // frame pertama yang benar-benar di dalam scene
   }
   toggle() {
     this.playing = !this.playing;
