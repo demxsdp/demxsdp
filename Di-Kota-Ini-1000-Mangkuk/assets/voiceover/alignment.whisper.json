@@ -1,0 +1,841 @@
+[
+ {
+  "start": 0.0,
+  "end": 3.96,
+  "text": " Di kota ini, setiap orang yang ditraktir mi ayam bakal dapet kekuatan super!",
+  "words": [
+   {
+    "w": " Di",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": " kota",
+    "s": 0.16,
+    "e": 0.34
+   },
+   {
+    "w": " ini,",
+    "s": 0.34,
+    "e": 0.62
+   },
+   {
+    "w": " setiap",
+    "s": 0.94,
+    "e": 1.3
+   },
+   {
+    "w": " orang",
+    "s": 1.3,
+    "e": 1.52
+   },
+   {
+    "w": " yang",
+    "s": 1.52,
+    "e": 1.66
+   },
+   {
+    "w": " ditraktir",
+    "s": 1.66,
+    "e": 2.06
+   },
+   {
+    "w": " mi",
+    "s": 2.06,
+    "e": 2.18
+   },
+   {
+    "w": " ayam",
+    "s": 2.18,
+    "e": 2.52
+   },
+   {
+    "w": " bakal",
+    "s": 2.52,
+    "e": 2.8
+   },
+   {
+    "w": " dapet",
+    "s": 2.8,
+    "e": 3.26
+   },
+   {
+    "w": " kekuatan",
+    "s": 3.26,
+    "e": 3.56
+   },
+   {
+    "w": " super!",
+    "s": 3.56,
+    "e": 3.96
+   }
+  ]
+ },
+ {
+  "start": 4.46,
+  "end": 7.8,
+  "text": " Kecepatan, terbang, kelekin esis, bahkan lasermata!",
+  "words": [
+   {
+    "w": " Kecepatan,",
+    "s": 4.46,
+    "e": 5.12
+   },
+   {
+    "w": " terbang,",
+    "s": 5.36,
+    "e": 5.72
+   },
+   {
+    "w": " kelekin",
+    "s": 5.96,
+    "e": 6.24
+   },
+   {
+    "w": " esis,",
+    "s": 6.24,
+    "e": 6.64
+   },
+   {
+    "w": " bahkan",
+    "s": 6.78,
+    "e": 7.22
+   },
+   {
+    "w": " lasermata!",
+    "s": 7.22,
+    "e": 7.8
+   }
+  ]
+ },
+ {
+  "start": 8.22,
+  "end": 10.54,
+  "text": " Itu manabut! Bisa berubah jadi batu!",
+  "words": [
+   {
+    "w": " Itu",
+    "s": 8.22,
+    "e": 8.56
+   },
+   {
+    "w": " manabut!",
+    "s": 8.56,
+    "e": 9.1
+   },
+   {
+    "w": " Bisa",
+    "s": 9.38,
+    "e": 9.56
+   },
+   {
+    "w": " berubah",
+    "s": 9.56,
+    "e": 9.84
+   },
+   {
+    "w": " jadi",
+    "s": 9.84,
+    "e": 10.02
+   },
+   {
+    "w": " batu!",
+    "s": 10.02,
+    "e": 10.54
+   }
+  ]
+ },
+ {
+  "start": 10.9,
+  "end": 12.48,
+  "text": " Ha ha, dan itu manazi!",
+  "words": [
+   {
+    "w": " Ha",
+    "s": 10.9,
+    "e": 11.0
+   },
+   {
+    "w": " ha,",
+    "s": 11.0,
+    "e": 11.38
+   },
+   {
+    "w": " dan",
+    "s": 11.42,
+    "e": 11.62
+   },
+   {
+    "w": " itu",
+    "s": 11.62,
+    "e": 11.96
+   },
+   {
+    "w": " manazi!",
+    "s": 11.96,
+    "e": 12.48
+   }
+  ]
+ },
+ {
+  "start": 12.82,
+  "end": 15.98,
+  "text": " Bisa jadi buaya, tembus pandang, bahkan nyemburin api!",
+  "words": [
+   {
+    "w": " Bisa",
+    "s": 12.82,
+    "e": 13.0
+   },
+   {
+    "w": " jadi",
+    "s": 13.0,
+    "e": 13.2
+   },
+   {
+    "w": " buaya,",
+    "s": 13.2,
+    "e": 13.6
+   },
+   {
+    "w": " tembus",
+    "s": 13.92,
+    "e": 14.08
+   },
+   {
+    "w": " pandang,",
+    "s": 14.08,
+    "e": 14.58
+   },
+   {
+    "w": " bahkan",
+    "s": 14.72,
+    "e": 15.14
+   },
+   {
+    "w": " nyemburin",
+    "s": 15.14,
+    "e": 15.5
+   },
+   {
+    "w": " api!",
+    "s": 15.5,
+    "e": 15.98
+   }
+  ]
+ },
+ {
+  "start": 16.38,
+  "end": 20.34,
+  "text": " Beda orang yang traktir bisa nambah kekuatan, tapi nggak semua orang bisa.",
+  "words": [
+   {
+    "w": " Beda",
+    "s": 16.38,
+    "e": 16.6
+   },
+   {
+    "w": " orang",
+    "s": 16.6,
+    "e": 16.78
+   },
+   {
+    "w": " yang",
+    "s": 16.78,
+    "e": 16.94
+   },
+   {
+    "w": " traktir",
+    "s": 16.94,
+    "e": 17.46
+   },
+   {
+    "w": " bisa",
+    "s": 17.46,
+    "e": 17.72
+   },
+   {
+    "w": " nambah",
+    "s": 17.72,
+    "e": 17.98
+   },
+   {
+    "w": " kekuatan,",
+    "s": 17.98,
+    "e": 18.48
+   },
+   {
+    "w": " tapi",
+    "s": 18.78,
+    "e": 19.32
+   },
+   {
+    "w": " nggak",
+    "s": 19.32,
+    "e": 19.58
+   },
+   {
+    "w": " semua",
+    "s": 19.58,
+    "e": 19.8
+   },
+   {
+    "w": " orang",
+    "s": 19.8,
+    "e": 20.04
+   },
+   {
+    "w": " bisa.",
+    "s": 20.04,
+    "e": 20.34
+   }
+  ]
+ },
+ {
+  "start": 20.98,
+  "end": 25.08,
+  "text": " Haa, sedangkan aku manamas, nggak punya kekuatan sama sekali.",
+  "words": [
+   {
+    "w": " Haa,",
+    "s": 20.98,
+    "e": 21.42
+   },
+   {
+    "w": " sedangkan",
+    "s": 21.5,
+    "e": 21.94
+   },
+   {
+    "w": " aku",
+    "s": 21.94,
+    "e": 22.3
+   },
+   {
+    "w": " manamas,",
+    "s": 22.3,
+    "e": 23.12
+   },
+   {
+    "w": " nggak",
+    "s": 23.58,
+    "e": 23.76
+   },
+   {
+    "w": " punya",
+    "s": 23.76,
+    "e": 23.96
+   },
+   {
+    "w": " kekuatan",
+    "s": 23.96,
+    "e": 24.36
+   },
+   {
+    "w": " sama",
+    "s": 24.36,
+    "e": 24.58
+   },
+   {
+    "w": " sekali.",
+    "s": 24.58,
+    "e": 25.08
+   }
+  ]
+ },
+ {
+  "start": 25.74,
+  "end": 28.24,
+  "text": " Setiap ditraktir, jawabanku selalu...",
+  "words": [
+   {
+    "w": " Setiap",
+    "s": 25.74,
+    "e": 26.06
+   },
+   {
+    "w": " ditraktir,",
+    "s": 26.06,
+    "e": 26.64
+   },
+   {
+    "w": " jawabanku",
+    "s": 26.9,
+    "e": 27.42
+   },
+   {
+    "w": " selalu...",
+    "s": 27.42,
+    "e": 28.24
+   }
+  ]
+ },
+ {
+  "start": 28.24,
+  "end": 29.18,
+  "text": " Enggak, makasih.",
+  "words": [
+   {
+    "w": " Enggak,",
+    "s": 28.24,
+    "e": 28.58
+   },
+   {
+    "w": " makasih.",
+    "s": 28.84,
+    "e": 29.18
+   }
+  ]
+ },
+ {
+  "start": 29.58,
+  "end": 33.82,
+  "text": " Soalnya manaput pernah janji bakal jadi orang pertama yang traktir aku mi ayam.",
+  "words": [
+   {
+    "w": " Soalnya",
+    "s": 29.58,
+    "e": 30.04
+   },
+   {
+    "w": " manaput",
+    "s": 30.04,
+    "e": 30.5
+   },
+   {
+    "w": " pernah",
+    "s": 30.5,
+    "e": 30.76
+   },
+   {
+    "w": " janji",
+    "s": 30.76,
+    "e": 31.3
+   },
+   {
+    "w": " bakal",
+    "s": 31.3,
+    "e": 31.58
+   },
+   {
+    "w": " jadi",
+    "s": 31.58,
+    "e": 31.78
+   },
+   {
+    "w": " orang",
+    "s": 31.78,
+    "e": 31.96
+   },
+   {
+    "w": " pertama",
+    "s": 31.96,
+    "e": 32.5
+   },
+   {
+    "w": " yang",
+    "s": 32.5,
+    "e": 32.76
+   },
+   {
+    "w": " traktir",
+    "s": 32.76,
+    "e": 33.06
+   },
+   {
+    "w": " aku",
+    "s": 33.06,
+    "e": 33.24
+   },
+   {
+    "w": " mi",
+    "s": 33.24,
+    "e": 33.38
+   },
+   {
+    "w": " ayam.",
+    "s": 33.38,
+    "e": 33.82
+   }
+  ]
+ },
+ {
+  "start": 33.9,
+  "end": 40.32,
+  "text": " Kutunggu berhari-hari, berminggu-minggu, bertahun-tahun, sampai terjadi incersion!",
+  "words": [
+   {
+    "w": " Kutunggu",
+    "s": 33.9,
+    "e": 34.56
+   },
+   {
+    "w": " berhari",
+    "s": 34.56,
+    "e": 34.92
+   },
+   {
+    "w": "-hari,",
+    "s": 34.92,
+    "e": 35.32
+   },
+   {
+    "w": " berminggu",
+    "s": 35.8,
+    "e": 36.26
+   },
+   {
+    "w": "-minggu,",
+    "s": 36.26,
+    "e": 36.8
+   },
+   {
+    "w": " bertahun",
+    "s": 37.24,
+    "e": 37.64
+   },
+   {
+    "w": "-tahun,",
+    "s": 37.64,
+    "e": 38.22
+   },
+   {
+    "w": " sampai",
+    "s": 38.58,
+    "e": 38.98
+   },
+   {
+    "w": " terjadi",
+    "s": 38.98,
+    "e": 39.5
+   },
+   {
+    "w": " incersion!",
+    "s": 39.5,
+    "e": 40.32
+   }
+  ]
+ },
+ {
+  "start": 40.74,
+  "end": 44.62,
+  "text": " Dua alam semesta bertabrakan, semua pahlawan berusaha menghentikannya.",
+  "words": [
+   {
+    "w": " Dua",
+    "s": 40.74,
+    "e": 40.94
+   },
+   {
+    "w": " alam",
+    "s": 40.94,
+    "e": 41.14
+   },
+   {
+    "w": " semesta",
+    "s": 41.14,
+    "e": 41.46
+   },
+   {
+    "w": " bertabrakan,",
+    "s": 41.46,
+    "e": 42.3
+   },
+   {
+    "w": " semua",
+    "s": 42.72,
+    "e": 42.96
+   },
+   {
+    "w": " pahlawan",
+    "s": 42.96,
+    "e": 43.46
+   },
+   {
+    "w": " berusaha",
+    "s": 43.46,
+    "e": 43.92
+   },
+   {
+    "w": " menghentikannya.",
+    "s": 43.92,
+    "e": 44.62
+   }
+  ]
+ },
+ {
+  "start": 45.04,
+  "end": 47.58,
+  "text": " Tiba-tiba, seribu tukang mi ayam mendatangiku.",
+  "words": [
+   {
+    "w": " Tiba",
+    "s": 45.04,
+    "e": 45.24
+   },
+   {
+    "w": "-tiba,",
+    "s": 45.24,
+    "e": 45.58
+   },
+   {
+    "w": " seribu",
+    "s": 45.94,
+    "e": 46.3
+   },
+   {
+    "w": " tukang",
+    "s": 46.3,
+    "e": 46.52
+   },
+   {
+    "w": " mi",
+    "s": 46.52,
+    "e": 46.64
+   },
+   {
+    "w": " ayam",
+    "s": 46.64,
+    "e": 46.92
+   },
+   {
+    "w": " mendatangiku.",
+    "s": 46.92,
+    "e": 47.58
+   }
+  ]
+ },
+ {
+  "start": 47.92,
+  "end": 52.36,
+  "text": " Manamas, dari dulu kami ingin menraktirmu, terimalah demi alam semesta!",
+  "words": [
+   {
+    "w": " Manamas,",
+    "s": 47.92,
+    "e": 48.54
+   },
+   {
+    "w": " dari",
+    "s": 48.86,
+    "e": 48.98
+   },
+   {
+    "w": " dulu",
+    "s": 48.98,
+    "e": 49.28
+   },
+   {
+    "w": " kami",
+    "s": 49.28,
+    "e": 49.5
+   },
+   {
+    "w": " ingin",
+    "s": 49.5,
+    "e": 49.7
+   },
+   {
+    "w": " menraktirmu,",
+    "s": 49.7,
+    "e": 50.34
+   },
+   {
+    "w": " terimalah",
+    "s": 50.7,
+    "e": 51.12
+   },
+   {
+    "w": " demi",
+    "s": 51.12,
+    "e": 51.6
+   },
+   {
+    "w": " alam",
+    "s": 51.6,
+    "e": 51.88
+   },
+   {
+    "w": " semesta!",
+    "s": 51.88,
+    "e": 52.36
+   }
+  ]
+ },
+ {
+  "start": 52.74,
+  "end": 57.28,
+  "text": " Baiklah, seribu mangkuk kemudian, ternyata aku bisa menampung semua kekuatan.",
+  "words": [
+   {
+    "w": " Baiklah,",
+    "s": 52.74,
+    "e": 53.22
+   },
+   {
+    "w": " seribu",
+    "s": 53.64,
+    "e": 54.06
+   },
+   {
+    "w": " mangkuk",
+    "s": 54.06,
+    "e": 54.34
+   },
+   {
+    "w": " kemudian,",
+    "s": 54.34,
+    "e": 54.8
+   },
+   {
+    "w": " ternyata",
+    "s": 55.14,
+    "e": 55.54
+   },
+   {
+    "w": " aku",
+    "s": 55.54,
+    "e": 55.8
+   },
+   {
+    "w": " bisa",
+    "s": 55.8,
+    "e": 56.16
+   },
+   {
+    "w": " menampung",
+    "s": 56.16,
+    "e": 56.58
+   },
+   {
+    "w": " semua",
+    "s": 56.58,
+    "e": 56.76
+   },
+   {
+    "w": " kekuatan.",
+    "s": 56.76,
+    "e": 57.28
+   }
+  ]
+ },
+ {
+  "start": 57.28,
+  "end": 60.14,
+  "text": " Dan kedua alam semesta berhasilku selamatkan!",
+  "words": [
+   {
+    "w": " Dan",
+    "s": 57.28,
+    "e": 57.8
+   },
+   {
+    "w": " kedua",
+    "s": 57.8,
+    "e": 58.28
+   },
+   {
+    "w": " alam",
+    "s": 58.28,
+    "e": 58.48
+   },
+   {
+    "w": " semesta",
+    "s": 58.48,
+    "e": 58.86
+   },
+   {
+    "w": " berhasilku",
+    "s": 58.86,
+    "e": 59.58
+   },
+   {
+    "w": " selamatkan!",
+    "s": 59.58,
+    "e": 60.14
+   }
+  ]
+ },
+ {
+  "start": 60.52,
+  "end": 66.36,
+  "text": " Aku sadar, terlalu sibuk menunggu satu janji bisa bikin kita mengabaikan banyak orang yang tulus.",
+  "words": [
+   {
+    "w": " Aku",
+    "s": 60.52,
+    "e": 60.76
+   },
+   {
+    "w": " sadar,",
+    "s": 60.76,
+    "e": 61.48
+   },
+   {
+    "w": " terlalu",
+    "s": 61.7,
+    "e": 62.08
+   },
+   {
+    "w": " sibuk",
+    "s": 62.08,
+    "e": 62.46
+   },
+   {
+    "w": " menunggu",
+    "s": 62.46,
+    "e": 62.8
+   },
+   {
+    "w": " satu",
+    "s": 62.8,
+    "e": 63.0
+   },
+   {
+    "w": " janji",
+    "s": 63.0,
+    "e": 63.56
+   },
+   {
+    "w": " bisa",
+    "s": 63.56,
+    "e": 63.88
+   },
+   {
+    "w": " bikin",
+    "s": 63.88,
+    "e": 64.24
+   },
+   {
+    "w": " kita",
+    "s": 64.24,
+    "e": 64.54
+   },
+   {
+    "w": " mengabaikan",
+    "s": 64.54,
+    "e": 65.1
+   },
+   {
+    "w": " banyak",
+    "s": 65.1,
+    "e": 65.5
+   },
+   {
+    "w": " orang",
+    "s": 65.5,
+    "e": 65.8
+   },
+   {
+    "w": " yang",
+    "s": 65.8,
+    "e": 65.98
+   },
+   {
+    "w": " tulus.",
+    "s": 65.98,
+    "e": 66.36
+   }
+  ]
+ }
+]

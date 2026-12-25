@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>body{margin:0;background:#000}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { createCast } from '/src/characters/cast.js';
+import { POSES, FACES, combine } from '/src/animations/poses.js';
+const W=1080,H=1080;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;
+document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color('#8fb7d9');
+s.add(new THREE.HemisphereLight('#dfefff','#6b5a48',1.2));
+const d=new THREE.DirectionalLight('#fff4e0',2.2);d.position.set(3,6,5);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-5,right:5,top:5,bottom:-5});s.add(d);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:'#c9b79a'}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const cast=createCast();const q=new URLSearchParams(location.search);
+const poses=(q.get('p')||'stand,thumbUpR,waveR,countR,holdCup').split(',');
+const faces=(q.get('f')||'innocent,confident,excited,serious,sleepy').split(',');
+Object.values(cast).forEach((c,i)=>{c.root.position.x=(i-2)*1.25;s.add(c.root);const jp=q.get('j'+i);c.setPose(combine(POSES.stand,POSES[poses[i]]||{},jp?JSON.parse(jp):{}));c.setFace(FACES[faces[i]]||{});c.setHeadset(q.get('hs')==='1');if(poses[i]==='countR')c.setHands(0.3,{count:4});if(q.get('h'+i))c.setHands(0.3,q.get('h'+i));});
+const cam=new THREE.PerspectiveCamera(q.get('fov')?+q.get('fov'):30,W/H,0.1,100);
+const v=(q.get('cam')||'0,1.5,8.5,0,1.1,0').split(',').map(Number);cam.position.set(v[0],v[1],v[2]);cam.lookAt(v[3],v[4],v[5]);
+r.render(s,cam);window.done=true;
+</script></body></html>

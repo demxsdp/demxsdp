@@ -1,0 +1,43 @@
+DI KOTA INI: 1000 MANGKUK KEKUATAN
+Naskah voice-over / dialog (Bahasa Indonesia)
+=====================================================================
+
+Satu pengisi suara laki-laki untuk semua peran (narasi orang pertama = Manamas).
+Sumber: assets/voiceover/voiceover_source.mp3 (66,8 dtk), dipadatkan ke 58 dtk oleh
+scripts/conform-vo.js (tempo 1,13× tanpa mengubah pitch + jeda diskalakan).
+Nama karakter selalu ditulis lengkap: Manamas, Manabud, Manazi, Manaput.
+
+Kode   Peran      Waktu film     Teks
+------ ---------  -------------  ------------------------------------------------------------
+c01a   VO         0.20 – 0.89    Di kota ini,
+c01b   VO         0.98 – 3.78    setiap orang yang ditraktir mie ayam bakal dapet kekuatan super!
+c02a   VO         3.96 – 7.00    Kecepatan, terbang, telekinesis, bahkan laser mata!
+c03a   VO         7.18 – 7.98    Itu Manabud!
+c03b   VO         8.09 – 9.17    Bisa berubah jadi batu!
+c04a   VO         9.46 – 11.01   Haha, dan itu Manazi!
+c04b   VO         11.12 – 13.94  Bisa jadi buaya, tembus pandang, bahkan nyemburin api!
+c05a   VO         14.15 – 16.15  Beda orang yang traktir bisa nambah kekuatan,
+c05b   VO         16.26 – 17.65  tapi nggak semua orang bisa.
+c06a   VO         17.90 – 19.90  Haa... sedangkan aku, Manamas,
+c06b   VO         20.04 – 21.46  nggak punya kekuatan sama sekali.
+c07a   VO         21.64 – 23.57  Setiap ditraktir, jawabanku selalu...
+c07b   MANAMAS    23.80 – 24.60  Enggak, makasih.
+c08a   VO         24.83 – 28.63  Soalnya Manaput pernah janji bakal jadi orang pertama yang traktir aku mie ayam.
+c09a   VO         28.83 – 30.04  Kutunggu berhari-hari,
+c09b   VO         30.13 – 31.05  berminggu-minggu,
+c09c   VO         31.14 – 32.07  bertahun-tahun,
+c09d   VO         32.23 – 33.85  sampai terjadi Incursion!
+c10a   VO         34.05 – 35.58  Dua alam semesta bertabrakan,
+c10b   VO         35.67 – 37.49  semua pahlawan berusaha menghentikannya.
+c11a   VO         37.72 – 40.06  Tiba-tiba, seribu tukang mie ayam mendatangiku.
+c12a   PEMIMPIN   40.24 – 42.50  Manamas, dari dulu kami ingin mentraktirmu,
+c12b   PEMIMPIN   42.60 – 44.21  terimalah demi alam semesta!
+c13a   MANAMAS    44.42 – 45.02  Baiklah.
+c13b   VO         45.20 – 46.32  Seribu mangkuk kemudian,
+c13c   VO         46.41 – 48.47  ternyata aku bisa menampung semua kekuatan.
+c14a   VO         48.64 – 50.95  Dan kedua alam semesta berhasil kuselamatkan!
+c15a   VO         51.23 – 51.89  Aku sadar...
+c15b   VO         52.07 – 56.30  terlalu sibuk menunggu satu janji bisa bikin kita mengabaikan banyak orang yang tulus.
+
+Peran: VO = narasi Manamas · MANAMAS = Manamas bicara di adegan · PEMIMPIN = pemimpin pasukan tukang mie ayam
+(semua diisi suara yang sama, sesuai brief).

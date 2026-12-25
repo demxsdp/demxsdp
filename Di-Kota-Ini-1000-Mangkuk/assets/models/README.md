@@ -1,0 +1,1 @@
+Semua model dibangun prosedural dari kubus voxel saat runtime (src/core/voxel.js, src/environments/props.js, src/environments/town.js, src/environments/army.js, src/characters/rig.js). Tidak ada file model eksternal.

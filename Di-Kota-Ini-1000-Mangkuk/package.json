@@ -1,0 +1,23 @@
+{
+  "name": "di-kota-ini-1000-mangkuk",
+  "version": "1.0.0",
+  "description": "Di Kota Ini: 1000 Mangkuk Kekuatan — film animasi pendek 3D voxel (Three.js), 1080x1920 @30fps",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "conform": "node scripts/conform-vo.js",
+    "audio": "node scripts/build-audio.js",
+    "subs": "node scripts/export-srt.js",
+    "prepare-media": "node scripts/conform-vo.js && node scripts/build-audio.js && node scripts/export-srt.js",
+    "preview": "node scripts/serve.js",
+    "render": "node scripts/render.js",
+    "export": "node scripts/export.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@fontsource/lilita-one": "5.3.1",
+    "@fontsource/silkscreen": "5.3.1",
+    "@fontsource/rubik": "5.3.1"
+  }
+}
