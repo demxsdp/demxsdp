@@ -26,5 +26,5 @@ const out = path.join(ROOT, 'documents/subtitles.srt');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, srt);
 const vid = path.join(ROOT, 'output/video');
-if (fs.existsSync(vid)) fs.writeFileSync(path.join(vid, 'di_kota_ini_skill_issue.srt'), srt);
+if (fs.existsSync(vid)) fs.writeFileSync(path.join(vid, 'di_kota_ini_1000_mangkuk.srt'), srt);
 console.log(`✓ ${ev.length} subtitle → ${path.relative(ROOT, out)}`);
