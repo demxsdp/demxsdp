@@ -39,7 +39,7 @@ export default function s11(t, W, sc) {
     const y = inQuad(k) * 40;
     const zk = k * k * k * 20; // naik dulu, baru melaju → tidak menabrak kepala pemimpin
     const M = W.put('manamas', [MPOS[0], y, MPOS[2] - zk], Math.PI);
-    W.act('manamas', combine(POSES.stand, k > 0 ? { shR: [-175, 0, -6], elR: [0, 0, 0], handR: 'fist', shL: [-20, 0, 25], elL: [-30, 0, 0], hipR: [10, 0, 0], knR: [30, 0, 0] } : { hy: -0.25, knL: [50, 0, 0], knR: [50, 0, 0], hipL: [-50, 0, 0], hipR: [-50, 0, 0], spine: [20, 0, 0] }), { brAng: 0.6, smile: 0.5, brL: 0.2, brR: 0.2, squint: 0.2 }, t);
+    W.act('manamas', combine(POSES.stand, k > 0 ? { shR: [-172, 0, -16], elR: [0, 0, 0], handR: 'fist', shL: [-20, 0, 25], elL: [-30, 0, 0], hipR: [10, 0, 0], knR: [30, 0, 0] } : { hy: -0.25, knL: [50, 0, 0], knR: [50, 0, 0], hipL: [-50, 0, 0], hipR: [-50, 0, 0], spine: [20, 0, 0] }), { brAng: 0.6, smile: 0.5, brL: 0.2, brR: 0.2, squint: 0.2 }, t);
     cosmicAura(W, t, 1, M.root.position);
     // jejak pelangi
     for (let i = 0; i < 60; i++) { const kk = i / 60; W.fx.push(v.set(MPOS[0] + Math.sin(i) * 0.2, y * (1 - kk) + 0.6, MPOS[2] - zk * (1 - kk)), 0.25 * (1 - kk) + 0.02, [i, t, 0], _c.setHSL((kk + t) % 1, 0.9, 0.6).multiplyScalar(1.8)); }

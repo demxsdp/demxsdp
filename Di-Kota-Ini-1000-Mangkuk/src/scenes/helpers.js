@@ -19,9 +19,14 @@ export function holdBowl(W, key, bowlIdx, { fwd = 0.42, up = null, side = 0, til
   const yy = baseUp + lift * 0.3;
   // jarak minimum dari badan/kepala agar mangkuk (Ø0.30) tidak menembus dada atau wajah
   const P = c.def.prop, neckY = hy + 0.08 + P.torsoH;
-  const minF = (yy + 0.17 > neckY ? P.head[2] / 2 : P.torsoD / 2) + 0.19;
-  const fz = Math.max(fwd + lift * 0.04, minF);
   c.root.updateWorldMatrix(true, true);
+  // ikut memperhitungkan badan/kepala yang condong ke depan (posisi sendi aktual, koordinat lokal root)
+  const s0 = c.root.scale.x || 1;
+  const hl = c.root.worldToLocal(c.worldPos('head', new THREE.Vector3()));
+  const nl = c.root.worldToLocal(c.worldPos('neck', new THREE.Vector3()));
+  let minF = Math.max(0, nl.z) + P.torsoD / 2 + 0.19 / s0;
+  if (yy + 0.17 / s0 > Math.min(neckY, nl.y) - 0.04) minF = Math.max(minF, hl.z + P.head[2] / 2 + 0.25 / s0);
+  const fz = Math.max(fwd + lift * 0.04, minF);
   const pos = c.root.localToWorld(v.set(side, yy, fz));
   b.visible = true;
   b.position.copy(W.town.group.worldToLocal(pos.clone()));
@@ -29,8 +34,8 @@ export function holdBowl(W, key, bowlIdx, { fwd = 0.42, up = null, side = 0, til
   b.scale.setScalar(c.root.scale.x);
   const s = c.root.scale.x;
   const q = c.root.getWorldQuaternion(new THREE.Quaternion());
-  c.reach('L', pos.clone().add(v2.set(0.205 * s, 0.07 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
-  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-0.205 * s, 0.07 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
+  c.reach('L', pos.clone().add(v2.set(0.23 * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
+  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-0.23 * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
   c.setHands(0.55, oneHand ? 0.3 : 0.55);
   return b;
 }

@@ -14,7 +14,7 @@ export const FONT_UI = 'Silkscreen, monospace';
 export const SPOT = {
   warung: new THREE.Vector3(-5.2, 0.15, 0),     // pojok warung (adegan utama)
   cart: new THREE.Vector3(-4.6, 0.15, 3.2),      // gerobak mie ayam di depan warung
-  bench: new THREE.Vector3(-6.6, 0.15, -3.5),    // bangku menunggu (di luar dinding samping warung)
+  bench: new THREE.Vector3(-6.6, 0.0, -3.5),     // bangku menunggu (di luar dinding samping warung), kaki di tanah
   fieldEdge: new THREE.Vector3(0, 0.15, -62),    // ujung jalan → alun-alun
   rift: new THREE.Vector3(0, 58, -150),          // pusat tabrakan semesta (langit)
 };

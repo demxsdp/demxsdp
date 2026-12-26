@@ -65,10 +65,10 @@ export default function s01(t, W, sc) {
       powerBurst(W.fx, c0.root.position.clone(), t - EV.s1_power, '#ffd23a', 4, 0.9);
       aura(W.fx, c0.root.position, t, { color: '#ffd23a', power: pk * 0.8, n: 26 });
       W.bowls[0].visible = true;
-      W.bowls[0].position.set(-4.3, 1.42, 3.45); // ditaruh di atas gerobak
+      W.bowls[0].position.set(-4.3, 1.76, 3.45); // ditaruh di atas atap gerobak
     }
     // cit1: menunjuk diri sendiri "aku yang traktir!" lalu tepuk tangan
-    W.put('cit1', [-5.1, 0.15, -0.05], 0.9); // di antara etalase dan bangku kecil
+    W.put('cit1', [-4.98, 0.15, -0.05], 0.9); // di antara etalase dan bangku kecil, kepala di luar papan warung
     const clapK = gw(t, EV.s1_power + 0.1, 9);
     W.act('cit1', combine(POSES.stand, clapK > 0 ? POSES.clap : POSES.pointSelfR), clapK > 0 ? 'excited' : 'proud', t);
     if (clapK > 0) { const c = W.citizens[1]; c.j.shL.rotation.z += Math.sin(t * 22) * 0.1; c.j.shR.rotation.z -= Math.sin(t * 22) * 0.1; }
@@ -127,7 +127,7 @@ export default function s01(t, W, sc) {
     m.rotation.set(Math.sin(d * 3) * 0.08, 0.3, Math.sin(d * 2.4) * 0.1);
     const own = W.put('sel2', [0, 0, 0], 0);
     m.updateWorldMatrix(true, false);
-    own.root.position.copy(m.localToWorld(v.set(0, 0.315, -0.22))); // paha tepat di atas jok (0.66)
+    own.root.position.copy(m.localToWorld(v.set(0, 0.38, -0.22))); // paha tepat di atas jok (0.66)
     own.root.position.y -= 0; own.root.rotation.copy(m.rotation);
     W.act('sel2', combine(POSES.sit, { seatY: 0.42, hipL: [-80, 0, 24], hipR: [-80, 0, -24], knL: [70, 0, -6], knR: [70, 0, 6], shL: [-60, 0, 10], shR: [-60, 0, -10], elL: [-30, 0, 0], elR: [-30, 0, 0], head: [0, -20, 0] }), 'panic', t);
     W.put('cit4', [-4.3, 0.15, 5.6], Math.PI * 0.5 + 0.55);

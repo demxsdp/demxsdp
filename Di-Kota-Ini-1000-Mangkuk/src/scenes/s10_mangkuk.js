@@ -58,7 +58,7 @@ export default function s10(t, W, sc) {
   } else if (!powered) {
     // ---------------------------------------------- B. montase makan super cepat
     const ph = t * 26;
-    W.act('manamas', combine(POSES.stand, { head: [18 + Math.sin(ph) * 14, Math.sin(ph * 0.5) * 8, 0], spine: [10, 0, 0], hy: -0.05 }), { smile: 0.3, squint: 0.85, eyeOpen: 0.3, mouthOpen: 0.35 + Math.abs(Math.sin(ph)) * 0.4, mouthW: 1.35, brL: 0.6, brR: 0.6 }, t);
+    W.act('manamas', combine(POSES.stand, { head: [10 + Math.sin(ph) * 8, Math.sin(ph * 0.5) * 8, 0], spine: [5, 0, 0], hy: -0.05 }), { smile: 0.3, squint: 0.85, eyeOpen: 0.3, mouthOpen: 0.35 + Math.abs(Math.sin(ph)) * 0.4, mouthW: 1.35, brL: 0.6, brR: 0.6 }, t);
     W.cast.manamas.chest.scale.set(1.04, 1, 1.08);
     holdBowl(W, 'manamas', 0, { fwd: 0.3, lift: 0.55 + Math.sin(ph) * 0.12 });
     // mangkuk kosong beterbangan ke menara
@@ -66,7 +66,7 @@ export default function s10(t, W, sc) {
     for (let i = 1; i < 5; i++) {
       const k = ((t * 5 + i / 4) % 1);
       const target = tw[(i * 3 + Math.floor(t * 5)) % 10];
-      const from = new THREE.Vector3(MPOS[0], 1.3, MPOS[2] - 0.4);
+      const from = new THREE.Vector3(MPOS[0], 2.4, MPOS[2] - 0.55); // dilempar dari atas kepala
       const to = new THREE.Vector3(MPOS[0] - target[0], Math.min(n, 100) * 0.104 * (Math.min(n, 1000) / 1000) + 1.0, MPOS[2] - target[1]);
       const b = W.bowls[i];
       b.visible = true;

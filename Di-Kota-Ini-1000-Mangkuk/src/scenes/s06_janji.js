@@ -43,7 +43,7 @@ export default function s06(t, W, sc) {
   W.act('manamas', combine(POSES.sit, { seatY: SIT_Y / KID, hipL: [-86, 0, 8], hipR: [-86, 0, -8], shL: [-12, 0, 10], elL: [-30, 0, 0], head: [-4, -20, 0] }),
     excited ? { smile: 1, mouthOpen: 0.4, brL: 0.7, brR: 0.7, pupil: 1.3, squint: 0.1, lookX: -0.4 } : { smile: 0.5, brL: 0.3, brR: 0.3, pupil: 1.2, lookX: -0.6 }, t);
   // Manaput kecil berdiri di depan bangku
-  const mp = W.put('manaput', [b.x + 0.95, b.y, b.z - 0.55], -1.0, KID);
+  const mp = W.put('manaput', [b.x + 0.95, b.y, b.z - 0.05], -1.15, KID); // kepala di luar atap samping warung
   const pointCart = t < EV.s6_promise + 0.35;
   const pointMe = !pointCart && t < EV.s6_pinky - 0.1;
   W.act('manaput', combine(POSES.standProud, pointCart ? { shR: [-80, -55, -5], elR: [-5, 0, 0], handR: 'point', head: [0, -30, 0] } : pointMe ? POSES.pointFwdR : {}, { hipL: [0, 0, 5], hipR: [0, 0, -5] }),
@@ -60,9 +60,9 @@ export default function s06(t, W, sc) {
   }
   // kamera
   if (t < EV.s6_pinky - 0.05) {
-    cam.eval([{ t0: sc.start, t1: EV.s6_pinky, from: { p: [-5.2, 1.15, 0.4], l: [-6.05, 0.75, -3.4], fov: 46 }, to: { p: [-5.35, 1.1, 0.0], l: [-6.05, 0.8, -3.4], fov: 44 } }], t);
+    cam.eval([{ t0: sc.start, t1: EV.s6_pinky, from: { p: [-4.25, 1.15, -0.5], l: [-6.07, 0.75, -3.38], fov: 46 }, to: { p: [-4.35, 1.1, -0.75], l: [-6.07, 0.8, -3.38], fov: 44 } }], t); // dari sisi jalan: dinding warung tidak menghalangi
   } else {
-    cam.eval([{ t0: EV.s6_pinky - 0.05, t1: sc.end, from: { p: [-5.35, 1.0, -1.1], l: [-6.0, 0.88, -3.4], fov: 44 }, to: { p: [-5.45, 0.98, -1.35], l: [-6.0, 0.9, -3.4], fov: 42 } }], t);
+    cam.eval([{ t0: EV.s6_pinky - 0.05, t1: sc.end, from: { p: [-5.05, 1.0, -1.6], l: [-6.07, 0.88, -3.38], fov: 44 }, to: { p: [-5.12, 0.98, -1.75], l: [-6.07, 0.9, -3.38], fov: 42 } }], t);
   }
   out.views.push({ camera: cam.cam, background: W.sky.sepia });
   out.overlay = (ctx) => {

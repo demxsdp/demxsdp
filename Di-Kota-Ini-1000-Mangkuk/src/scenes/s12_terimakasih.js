@@ -53,26 +53,26 @@ export default function s12(t, W, sc) {
     W.kidBench.position.copy(b);
     W.kidBench.position.y = W.groundAt(b.x, b.z, 1.2);
     W.kidBench.rotation.y = 0;
-    W.kidBench.scale.set(1.55, 1, 1); // bangku panjang: tiga orang duduk tanpa saling tembus
+    W.kidBench.scale.set(1.75, 1, 1); // bangku panjang: tiga orang duduk tanpa saling tembus
     const seat = (key, dx, i) => {
       W.put(key, [b.x + dx, 0, b.z + 0.12], 0);
       const laugh = Math.abs(Math.sin(t * 7 + i * 1.7));
       W.act(key, combine(POSES.sit, { seatY: SIT_Y, head: [8 - laugh * 14, 0, 0], spine: [6, 0, 0] }), { smile: 1, squint: 0.5, eyeOpen: 0.5 + laugh * 0.2, mouthOpen: 0.2 + laugh * 0.35, brL: 0.4, brR: 0.4, mouthW: 1.15 }, t);
       holdBowl(W, key, i, { fwd: 0.5, lift: 0.2 + laugh * 0.12 });
     };
-    seat('manabud', -0.92, 1);
+    seat('manabud', -1.04, 1);
     seat('manamas', 0, 0);
-    seat('manazi', 0.92, 2);
+    seat('manazi', 1.04, 2);
     cosmicAura(W, t, 0.15, W.cast.manamas.root.position);
     // pemimpin & penjual berdiri di sekitar, ikut makan
-    W.put('leader', [b.x - 1.5, 0, b.z + 0.9], 0.7);
+    W.put('leader', [b.x - 2.0, 0, b.z + 1.05], 0.7);
     W.act('leader', POSES.standProud, { smile: 1, squint: 0.5, mouthOpen: 0.3 + Math.abs(Math.sin(t * 6)) * 0.3, brL: 0.4, brR: 0.4 }, t);
     holdBowl(W, 'leader', 3, { fwd: 0.38, lift: 0.2 });
-    W.put('sel1', [b.x + 1.6, 0, b.z + 0.8], -0.7);
+    W.put('sel1', [b.x + 2.0, 0, b.z + 0.95], -0.7);
     W.act('sel1', POSES.stand, 'grin', t);
     holdBowl(W, 'sel1', 4, { fwd: 0.38, lift: 0.3 });
-    W.put('cit0', [b.x + 2.4, 0, b.z - 0.2], -1.2); W.act('cit0', POSES.clap, 'excited', t);
-    W.put('cit4', [b.x - 2.3, 0, b.z - 0.1], 1.1); W.act('cit4', POSES.waveR, 'happy', t);
+    W.put('cit0', [b.x + 2.85, 0, b.z - 0.2], -1.2); W.act('cit0', POSES.clap, 'excited', t);
+    W.put('cit4', [b.x - 2.85, 0, b.z - 0.1], 1.1); W.act('cit4', POSES.waveR, 'happy', t);
     const pull = inOutSine(clamp((t - EV.s12_pull) / (sc.end - 0.6 - EV.s12_pull)));
     const p0 = [0.5, 1.55, b.z + 4.0], p1 = [20, 42, b.z + 52];
     const l0 = [0, 1.05, b.z], l1 = [0, 2, b.z - 40];

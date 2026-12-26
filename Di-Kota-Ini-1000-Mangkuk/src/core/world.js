@@ -134,7 +134,7 @@ export function createWorld() {
     const stick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.9, 0.04), new THREE.MeshStandardMaterial({ color: '#7a5236' }));
     stick.position.set(-0.03, 0.45, 0); // ujung bawah tepat di trotoar
     waitSign.add(board, stick);
-    waitSign.position.set(-6.2, 0.15, -3.95); // berdiri di depan bangku, tidak menembus dudukan
+    waitSign.position.set(-6.2, 0.0, -3.95); // berdiri di depan bangku, tidak menembus dudukan
     waitSign.rotation.z = -0.06;
     waitSign.visible = false;
     TG.add(waitSign);

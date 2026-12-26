@@ -12,6 +12,7 @@ import { ARMY } from '../environments/army.js';
 
 const v = new THREE.Vector3();
 const _c = new THREE.Color();
+const _hb = new THREE.Box3();
 export const MPOS = [0, 0.0, -59.5];   // Manamas berdiri di ujung jalan
 export const ARMY_Z = -71;             // baris depan pasukan (setelah tiba)
 const FRONT = [17, 18, 19, 20, 21, 22]; // kolom baris depan yang diganti rig penuh
@@ -29,13 +30,13 @@ export function placeArmy(W, t, adv, { walk = 1, raise = 0, leaderZ = -63.2, lea
     cart.visible = true;
     cart.position.set(x, Math.abs(Math.sin((t + i) * 6)) * 0.04 * walk, z);
     const key = 'sel' + i;
-    W.put(key, [x, 0, z - 1.55], 0); // jarak aman dari gagang gerobak
+    W.put(key, [x, 0, z - 1.75], 0); // di belakang gagang gerobak, siku tidak menembus gagang
     const k = clamp(raise);
     const ch = cheer > 0 ? Math.abs(Math.sin(t * 9 + i)) : 0;
     W.act(key, combine(walk > 0.1 ? walkCycle(t * 1.6 + i * 0.3, walk, { arm: 0 }) : POSES.stand, { shL: [-55 - k * 115 - ch * 35, 0, 8 + ch * 30], shR: [-55 - k * 115 - ch * 35, 0, -8 - ch * 30], elL: [-20 + k * 20, 0, 0], elR: [-20 + k * 20, 0, 0], handL: 'grip', handR: 'grip' }), cheer > 0 ? 'excited' : k > 0 ? 'grin' : 'serious', t);
     if (k > 0.05) { // mangkuk diangkat tinggi
       const b = W.bowls[1 + (i % 6)];
-      if (i < 6) { b.visible = true; const c = W.allChars[key]; const p = c.worldPos('haL', new THREE.Vector3()).lerp(c.worldPos('haR', new THREE.Vector3()), 0.5); b.position.copy(p).add(v.set(0, 0.1, 0.06)); } // di atas genggaman, tidak masuk ke kepala
+      if (i < 6) { b.visible = true; const c = W.allChars[key]; const p = c.worldPos('haL', new THREE.Vector3()).lerp(c.worldPos('haR', new THREE.Vector3()), 0.5); b.position.copy(p).add(v.set(0, 0.1, 0.06)); _hb.setFromObject(c.j.head); b.position.y = Math.max(b.position.y, _hb.max.y + 0.02); } // di atas kepala, tidak menembus
     }
   });
   // pemimpin berjalan di depan gerobaknya

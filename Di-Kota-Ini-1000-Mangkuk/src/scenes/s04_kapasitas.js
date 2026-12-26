@@ -47,7 +47,7 @@ export default function s04(t, W, sc) {
   }
   // tiga pentraktir bergantian menyodorkan mangkuk
   // berdiri di depan etalase warung (x > −5.4) dan di luar bangku kecil; menghadap warga A
-  const treaters = [['sel3', [-5.0, 0.15, 2.45]], ['cit4', [-5.12, 0.15, 1.75]], ['cit0', [-4.0, 0.15, -0.05]]];
+  const treaters = [['sel3', [-4.4, 0.15, 2.35]], ['cit4', [-5.05, 0.15, 1.55]], ['cit0', [-4.0, 0.15, -0.05]]];
   treaters.forEach(([k, p], i) => {
     const r = Math.atan2(A[0] - p[0], A[2] - p[2]);
     const dist = Math.hypot(A[0] - p[0], A[2] - p[2]);
@@ -55,7 +55,7 @@ export default function s04(t, W, sc) {
     const t0 = times[i] - 0.35, t1 = times[i] + 0.18;
     const kk = clamp((t - t0) / 0.3) * (t < t1 ? 1 : clamp(1 - (t - t1) / 0.3));
     W.act(k, POSES.stand, t > t1 ? 'happy' : 'grin', t);
-    if (t > t0 && t < t1 + 0.3 && !onB) offerBowl(W, k, 1 + i, kk, { height: 0.4, reach: Math.min(0.55, dist - 0.8) }); // mangkuk berhenti sebelum badan A
+    if (t > t0 && t < t1 + 0.3 && !onB) offerBowl(W, k, 1 + i, kk, { height: 0.4, reach: Math.min(0.55, dist - 1.0) }); // mangkuk berhenti sebelum badan A
   });
   if (got > 0 && !onB) holdBowl(W, 'cit1', 0, { fwd: 0.34, lift: 0.45 + Math.abs(Math.sin(t * 16)) * 0.15 });
   // ---------------------------------------------- Warga B (cuma kenyang)
@@ -70,7 +70,7 @@ export default function s04(t, W, sc) {
     const sp = [-5.05, 0.15, -2.35];
     W.put('sel4', sp, Math.atan2(B[0] - sp[0], B[2] - sp[2]));
     W.act('sel4', POSES.stand, 'grin', t);
-    offerBowl(W, 'sel4', 4, clamp((t - EV.s4_full) / 0.25), { height: 0.4, reach: Math.min(0.55, Math.hypot(B[0] - sp[0], B[2] - sp[2]) - 0.8) });
+    offerBowl(W, 'sel4', 4, clamp((t - EV.s4_full) / 0.25), { height: 0.4, reach: Math.min(0.55, Math.hypot(B[0] - sp[0], B[2] - sp[2]) - 1.0) });
   }
   if (onB && full > 0) { holdBowl(W, 'cit3', 5, { fwd: 0.5, up: 0.95, oneHand: true }); W.bowls[5].userData.chop.forEach((c) => (c.visible = false)); }
   if (burp) dustPuffs(W.dust, cb.worldPos('head', new THREE.Vector3()).add(v.set(0.45, 0.15, 0.25)), t, { n: 5, radius: 0.12, height: 0.25, color: '#e9f2c9', seed: 41, alpha: 0.28 });
