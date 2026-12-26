@@ -106,7 +106,7 @@ export default function s01(t, W, sc) {
   } else if (t < EV.s1_tk) {
     // ------------------------------------------- D. terbang
     const d = t - EV.s1_fly;
-    const fp = [-4.5 + d * 12, 2.6 + d * 0.4 + Math.max(0, d - 0.55) * 4, 2.0 - d * 6]; // lewat di bawah spanduk jalan
+    const fp = [-3.6 + d * 12, 2.3 + d * 0.4 + Math.max(0, d - 0.5) * 4, 2.0 - d * 6]; // mulai di luar atap warung, lewat di bawah spanduk jalan
     const fl = W.put('cit3', fp, Math.PI * 0.72);
     fl.root.rotation.x = Math.PI / 2 * 0.85;
     W.act('cit3', combine(POSES.stand, { shR: [-175, 0, -6], elR: [0, 0, 0], handR: 'fist', shL: [-20, 0, 30], elL: [-60, 0, 0], hipL: [6, 0, 0], hipR: [20, 0, 0], knR: [30, 0, 0], head: [-50, 0, 0] }), 'excited', t);

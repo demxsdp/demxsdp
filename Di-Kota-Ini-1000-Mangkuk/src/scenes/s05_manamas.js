@@ -15,7 +15,7 @@ const v = new THREE.Vector3();
 export function benchSit(W, key, t, face, { lean = 0, extra = {}, tea = true } = {}) {
   const b = W.SPOT.bench;
   W.put(key, [b.x + 0.12, b.y, b.z + (key === 'manamas' ? 0.35 : -0.45)], Math.PI / 2);
-  W.act(key, combine(POSES.sit, { seatY: SIT_Y, spine: [lean, 0, 0], head: [-lean * 0.5, 0, 0], shR: [-40, 0, -20], elR: [-70, 30, 0], handR: 'grip', shL: [-12, 0, 10], elL: [-30, 0, 0] }, extra), face, t);
+  W.act(key, combine(POSES.sit, { seatY: SIT_Y, spine: [lean, 0, 0], head: [-lean * 0.5, 0, 0], shR: [-40, 0, -30], elR: [-70, 30, 0], handR: 'grip', shL: [-12, 0, 10], elL: [-30, 0, 0] }, extra), face, t);
   if (key === 'manamas') W.tea.visible = tea;
 }
 
@@ -56,8 +56,8 @@ export default function s05(t, W, sc) {
     const droop = clamp((t - EV.s5_refuse - 0.45) / 0.3);
     W.put('manamas', M, Math.PI / 2);
     const ring = [
-      ['manabud', [-3.45, 0.15, -1.15]], ['manazi', [-3.6, 0.15, -3.1]], ['sel0', [-4.15, 0.15, -0.25]],
-      ['cit1', [-4.55, 0.15, -3.75]], ['sel4', [-4.85, 0.15, -0.8]], ['cit4', [-5.6, 0.15, -2.75]],
+      ['manabud', [-3.45, 0.15, -1.15]], ['manazi', [-3.6, 0.15, -3.1]], ['sel0', [-4.05, 0.15, -0.05]],
+      ['cit1', [-4.55, 0.15, -3.75]], ['sel4', [-5.0, 0.15, -1.0]], ['cit4', [-5.6, 0.15, -2.75]],
     ];
     const span = EV.s5_refuse - EV.s5_offers - 0.2;
     ring.forEach(([k, p], i) => {

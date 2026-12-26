@@ -47,7 +47,7 @@ export default function s04(t, W, sc) {
   }
   // tiga pentraktir bergantian menyodorkan mangkuk
   // berdiri di depan etalase warung (x > −5.4) dan di luar bangku kecil; menghadap warga A
-  const treaters = [['sel3', [-4.4, 0.15, 2.35]], ['cit4', [-5.05, 0.15, 1.55]], ['cit0', [-4.0, 0.15, -0.05]]];
+  const treaters = [['sel3', [-4.4, 0.15, 2.35]], ['cit4', [-5.1, 0.15, 1.35]], ['cit0', [-4.0, 0.15, -0.05]]];
   treaters.forEach(([k, p], i) => {
     const r = Math.atan2(A[0] - p[0], A[2] - p[2]);
     const dist = Math.hypot(A[0] - p[0], A[2] - p[2]);

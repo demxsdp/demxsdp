@@ -121,7 +121,7 @@ export default function s08(t, W, sc) {
     ud.jawU.rotation.x = -0.7;
     cr.updateWorldMatrix(true, true);
     // duduk menyamping di punggung buaya, kaki menjuntai di sisi kanan (tidak menembus badan buaya)
-    [['cit1', [0.24, 0.66 + 0.165 - SIT_Y, 0.2]], ['cit5', [0.24, 0.66 + 0.165 - SIT_Y, -0.8]]].forEach(([k, lp]) => {
+    [['cit1', [0.24, 0.66 + 0.165 - SIT_Y, 0.32]], ['cit5', [0.24, 0.66 + 0.165 - SIT_Y, -0.95]]].forEach(([k, lp]) => {
       const p = cr.localToWorld(new THREE.Vector3(...lp));
       W.put(k, p.toArray(), 0.25 + Math.PI / 2);
       W.act(k, combine(POSES.sit, { seatY: SIT_Y, spine: [6, 0, 0], shL: [-150, 0, 12], shR: [-150, 0, -12], elL: [-15, 0, 0], elR: [-15, 0, 0], handL: 'open', handR: 'open' }), k === 'cit1' ? 'excited' : 'panic', t);

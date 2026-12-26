@@ -34,8 +34,9 @@ export function holdBowl(W, key, bowlIdx, { fwd = 0.42, up = null, side = 0, til
   b.scale.setScalar(c.root.scale.x);
   const s = c.root.scale.x;
   const q = c.root.getWorldQuaternion(new THREE.Quaternion());
-  c.reach('L', pos.clone().add(v2.set(0.23 * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
-  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-0.23 * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
+  const hx = Math.max(0.23, P.torsoW * 0.5 + 0.02); // badan lebar → genggaman lebih lebar, siku tidak masuk badan
+  c.reach('L', pos.clone().add(v2.set(hx * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
+  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-hx * s, 0.08 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
   c.setHands(0.55, oneHand ? 0.3 : 0.55);
   return b;
 }
