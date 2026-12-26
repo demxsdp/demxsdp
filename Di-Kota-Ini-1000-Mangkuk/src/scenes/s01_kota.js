@@ -68,7 +68,7 @@ export default function s01(t, W, sc) {
       W.bowls[0].position.set(-4.3, 1.42, 3.45); // ditaruh di atas gerobak
     }
     // cit1: menunjuk diri sendiri "aku yang traktir!" lalu tepuk tangan
-    W.put('cit1', [-4.9, 0.15, 0.1], 0.9);
+    W.put('cit1', [-5.1, 0.15, -0.05], 0.9); // di antara etalase dan bangku kecil
     const clapK = gw(t, EV.s1_power + 0.1, 9);
     W.act('cit1', combine(POSES.stand, clapK > 0 ? POSES.clap : POSES.pointSelfR), clapK > 0 ? 'excited' : 'proud', t);
     if (clapK > 0) { const c = W.citizens[1]; c.j.shL.rotation.z += Math.sin(t * 22) * 0.1; c.j.shR.rotation.z -= Math.sin(t * 22) * 0.1; }
@@ -106,7 +106,7 @@ export default function s01(t, W, sc) {
   } else if (t < EV.s1_tk) {
     // ------------------------------------------- D. terbang
     const d = t - EV.s1_fly;
-    const fp = [-4.5 + d * 12, 5.2 + d * 2.2, 2.0 - d * 6];
+    const fp = [-4.5 + d * 12, 2.6 + d * 0.4 + Math.max(0, d - 0.55) * 4, 2.0 - d * 6]; // lewat di bawah spanduk jalan
     const fl = W.put('cit3', fp, Math.PI * 0.72);
     fl.root.rotation.x = Math.PI / 2 * 0.85;
     W.act('cit3', combine(POSES.stand, { shR: [-175, 0, -6], elR: [0, 0, 0], handR: 'fist', shL: [-20, 0, 30], elL: [-60, 0, 0], hipL: [6, 0, 0], hipR: [20, 0, 0], knR: [30, 0, 0], head: [-50, 0, 0] }), 'excited', t);
@@ -127,9 +127,9 @@ export default function s01(t, W, sc) {
     m.rotation.set(Math.sin(d * 3) * 0.08, 0.3, Math.sin(d * 2.4) * 0.1);
     const own = W.put('sel2', [0, 0, 0], 0);
     m.updateWorldMatrix(true, false);
-    own.root.position.copy(m.localToWorld(v.set(0, 0.16, -0.2)));
+    own.root.position.copy(m.localToWorld(v.set(0, 0.315, -0.22))); // paha tepat di atas jok (0.66)
     own.root.position.y -= 0; own.root.rotation.copy(m.rotation);
-    W.act('sel2', combine(POSES.sit, { seatY: 0.42, shL: [-60, 0, 10], shR: [-60, 0, -10], elL: [-30, 0, 0], elR: [-30, 0, 0], head: [0, -20, 0] }), 'panic', t);
+    W.act('sel2', combine(POSES.sit, { seatY: 0.42, hipL: [-80, 0, 24], hipR: [-80, 0, -24], knL: [70, 0, -6], knR: [70, 0, 6], shL: [-60, 0, 10], shR: [-60, 0, -10], elL: [-30, 0, 0], elR: [-30, 0, 0], head: [0, -20, 0] }), 'panic', t);
     W.put('cit4', [-4.3, 0.15, 5.6], Math.PI * 0.5 + 0.55);
     W.act('cit4', combine(POSES.stand, { shR: [-80, 10, -10], elR: [-10, 0, 0], handR: 'open', shL: [-10, 0, 60], elL: [-40, 0, 0], handL: 'open', head: [-8, 0, 0] }), 'focused', t);
     W.glow('cit4', '#c77dff', 0.25);
@@ -142,7 +142,7 @@ export default function s01(t, W, sc) {
     // ------------------------------------------- F. laser mata: memanaskan mie yang dingin
     const d = t - EV.s1_laser;
     W.town.aimSun(-4.5, 0, 8);
-    const c = W.put('cit5', [-4.6, 0.15, -0.6], Math.PI / 2 + 0.2);
+    const c = W.put('cit5', [-4.0, 0.15, -0.5], Math.PI / 2 + 0.2); // di depan bangku kecil warung, bukan di atasnya
     const on = d > 0.3;
     W.act('cit5', combine(POSES.stand, { head: [26, 0, 0], spine: [6, 0, 0] }), on ? { brAng: 0.8, squint: 0.2, smile: 0.4, smirk: 0.5, eyeOpen: 0.9 } : 'confident', t);
     holdBowl(W, 'cit5', 0, { fwd: 0.4 });
@@ -152,7 +152,7 @@ export default function s01(t, W, sc) {
       powerBurst(W.fx, tgt, (d - 0.3) % 0.25, '#ff6a3a', 9, 0.25);
       if (d > 0.55) dustPuffs(W.dust, tgt.clone().add(v.set(0, 0.2, 0)), t, { n: 12, radius: 0.15, height: 0.9, color: '#ffffff', seed: 13, alpha: 0.35 });
     }
-    cam.eval([{ t0: EV.s1_laser, t1: sc.end, from: { p: [-1.0, 1.65, 0.15], l: [-4.5, 1.4, -0.55], fov: 48 }, to: { p: [-1.45, 1.6, 0.05], l: [-4.5, 1.45, -0.6], fov: 46 } }], t);
+    cam.eval([{ t0: EV.s1_laser, t1: sc.end, from: { p: [-0.4, 1.65, 0.25], l: [-3.9, 1.4, -0.45], fov: 48 }, to: { p: [-0.85, 1.6, 0.15], l: [-3.9, 1.45, -0.5], fov: 46 } }], t);
     out.bloom.strength = 0.5;
     overlays.push((ctx) => blockText(ctx, 'LASER MATA!', 540, 360, 108, '#ff6a5a', { scale: outBack(clamp(d / 0.18)), rot: 0.04 }));
   }

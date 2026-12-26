@@ -8,7 +8,7 @@ import { clamp, outBack, outCubic, outElastic } from '../animations/easing.js';
 import { holdBowl, offerBowl, popText, powerIcon, headScreen, blockText, bubble } from './helpers.js';
 import { powerBurst, aura, dustPuffs } from '../effects/powers.js';
 
-const A = [-4.5, 0.15, 1.2], B = [-4.5, 0.15, -1.6];
+const A = [-4.2, 0.15, 1.3], B = [-4.5, 0.15, -1.6];
 const v = new THREE.Vector3();
 
 /** meter kapasitas: slot terisi */
@@ -46,13 +46,16 @@ export default function s04(t, W, sc) {
     powerBurst(W.fx, ca.root.position.clone(), dl, ['#7fd0ff', '#ffffff', '#ff8a1a'][got - 1], 30 + got, 0.8);
   }
   // tiga pentraktir bergantian menyodorkan mangkuk
-  const treaters = [['sel3', [-5.6, 0.15, 2.6], 2.3], ['cit4', [-5.75, 0.15, 1.35], 1.6], ['cit0', [-5.7, 0.15, 0.1], 0.9]];
-  treaters.forEach(([k, p, r], i) => {
+  // berdiri di depan etalase warung (x > −5.4) dan di luar bangku kecil; menghadap warga A
+  const treaters = [['sel3', [-5.0, 0.15, 2.45]], ['cit4', [-5.12, 0.15, 1.75]], ['cit0', [-4.0, 0.15, -0.05]]];
+  treaters.forEach(([k, p], i) => {
+    const r = Math.atan2(A[0] - p[0], A[2] - p[2]);
+    const dist = Math.hypot(A[0] - p[0], A[2] - p[2]);
     W.put(k, p, r);
     const t0 = times[i] - 0.35, t1 = times[i] + 0.18;
     const kk = clamp((t - t0) / 0.3) * (t < t1 ? 1 : clamp(1 - (t - t1) / 0.3));
     W.act(k, POSES.stand, t > t1 ? 'happy' : 'grin', t);
-    if (t > t0 && t < t1 + 0.3 && !onB) offerBowl(W, k, 1 + i, kk, { height: 0.4, reach: 0.55 });
+    if (t > t0 && t < t1 + 0.3 && !onB) offerBowl(W, k, 1 + i, kk, { height: 0.4, reach: Math.min(0.55, dist - 0.8) }); // mangkuk berhenti sebelum badan A
   });
   if (got > 0 && !onB) holdBowl(W, 'cit1', 0, { fwd: 0.34, lift: 0.45 + Math.abs(Math.sin(t * 16)) * 0.15 });
   // ---------------------------------------------- Warga B (cuma kenyang)
@@ -64,9 +67,10 @@ export default function s04(t, W, sc) {
   W.act('cit3', combine(POSES.stand, full > 0 ? { spine: [-14 * full, 0, 0], shL: [0, 0, 25 * full], shR: [0, 0, -25 * full], elL: [-60 * full, 0, 0], elR: [-60 * full, 0, 0] } : {}),
     burp ? { mouthOpen: 0.8, eyeOpen: 0.3, squint: 0.6, brL: 0.6, brR: 0.6, mouthW: 1.2 } : full > 0 ? { smile: 0.3, eyeOpen: 0.55, squint: 0.4, brL: 0.2, brR: 0.2 } : 'happy', t);
   if (onB && full < 0.05) {
-    W.put('sel4', [-5.6, 0.15, -0.6], 2.3);
+    const sp = [-5.05, 0.15, -2.35];
+    W.put('sel4', sp, Math.atan2(B[0] - sp[0], B[2] - sp[2]));
     W.act('sel4', POSES.stand, 'grin', t);
-    offerBowl(W, 'sel4', 4, clamp((t - EV.s4_full) / 0.25), { height: 0.4 });
+    offerBowl(W, 'sel4', 4, clamp((t - EV.s4_full) / 0.25), { height: 0.4, reach: Math.min(0.55, Math.hypot(B[0] - sp[0], B[2] - sp[2]) - 0.8) });
   }
   if (onB && full > 0) { holdBowl(W, 'cit3', 5, { fwd: 0.5, up: 0.95, oneHand: true }); W.bowls[5].userData.chop.forEach((c) => (c.visible = false)); }
   if (burp) dustPuffs(W.dust, cb.worldPos('head', new THREE.Vector3()).add(v.set(0.45, 0.15, 0.25)), t, { n: 5, radius: 0.12, height: 0.25, color: '#e9f2c9', seed: 41, alpha: 0.28 });

@@ -98,7 +98,7 @@ export default function s07(t, W, sc) {
       W.debris.push(top.clone().add(new THREE.Vector3(0, -0.15 * web, 0)), 0.05 * web, [0, t, 0], '#222');
     }
   }
-  cam.eval([{ t0: sc.start, t1: sc.end, from: { p: [-2.7, 1.45, -2.95], l: [-6.4, 1.0, -2.95], fov: 46 }, to: { p: [-2.95, 1.42, -2.95], l: [-6.4, 1.0, -2.95], fov: 45 }, handheld: 0 }], t);
+  cam.eval([{ t0: sc.start, t1: sc.end, from: { p: [-2.7, 1.45, -3.45], l: [-6.4, 1.0, -3.45], fov: 46 }, to: { p: [-2.95, 1.42, -3.45], l: [-6.4, 1.0, -3.45], fov: 45 }, handheld: 0 }], t);
   out.views.push({ camera: cam.cam, background: sky });
   out.exposure = 1.0 + 0.1 * sunUp;
   out.overlay = (ctx) => {

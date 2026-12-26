@@ -37,11 +37,12 @@ export default function s11(t, W, sc) {
     W.town.aimSun(0, -62, 14);
     const k = clamp((t - tLaunch - 0.12) / (tArrive - tLaunch - 0.12));
     const y = inQuad(k) * 40;
-    const M = W.put('manamas', [MPOS[0], y, MPOS[2] - k * 20], Math.PI);
+    const zk = k * k * k * 20; // naik dulu, baru melaju → tidak menabrak kepala pemimpin
+    const M = W.put('manamas', [MPOS[0], y, MPOS[2] - zk], Math.PI);
     W.act('manamas', combine(POSES.stand, k > 0 ? { shR: [-175, 0, -6], elR: [0, 0, 0], handR: 'fist', shL: [-20, 0, 25], elL: [-30, 0, 0], hipR: [10, 0, 0], knR: [30, 0, 0] } : { hy: -0.25, knL: [50, 0, 0], knR: [50, 0, 0], hipL: [-50, 0, 0], hipR: [-50, 0, 0], spine: [20, 0, 0] }), { brAng: 0.6, smile: 0.5, brL: 0.2, brR: 0.2, squint: 0.2 }, t);
     cosmicAura(W, t, 1, M.root.position);
     // jejak pelangi
-    for (let i = 0; i < 60; i++) { const kk = i / 60; W.fx.push(v.set(MPOS[0] + Math.sin(i) * 0.2, y * (1 - kk) + 0.6, MPOS[2] - k * 20 * (1 - kk)), 0.25 * (1 - kk) + 0.02, [i, t, 0], _c.setHSL((kk + t) % 1, 0.9, 0.6).multiplyScalar(1.8)); }
+    for (let i = 0; i < 60; i++) { const kk = i / 60; W.fx.push(v.set(MPOS[0] + Math.sin(i) * 0.2, y * (1 - kk) + 0.6, MPOS[2] - zk * (1 - kk)), 0.25 * (1 - kk) + 0.02, [i, t, 0], _c.setHSL((kk + t) % 1, 0.9, 0.6).multiplyScalar(1.8)); }
     if (t - tLaunch < 0.6) dustPuffs(W.dust, new THREE.Vector3(MPOS[0], 0.1, MPOS[2]), t, { n: 40, radius: 1 + (t - tLaunch) * 10, height: 0.4, color: '#d9c6a0', seed: 91, alpha: clamp(1 - (t - tLaunch) / 0.6) });
     cam.eval([{ t0: tLaunch, t1: tArrive, from: { p: [2.2, 0.6, -55.5], l: [0, 2.0, -60], fov: 56 }, to: { p: [2.2, 0.6, -55.5], l: [0, 14, -66], fov: 60 }, ease: 'inQuad', shake: (tt) => shakeAt(tt, tLaunch + 0.12, 0.5, 0.15) }], t);
   } else if (!sealed || t < EV.s11_seal + 0.12) {

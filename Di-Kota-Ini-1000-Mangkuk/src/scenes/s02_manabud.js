@@ -25,7 +25,7 @@ export default function s02(t, W, sc) {
   // sedikit tegang sebelum tumbang (bergoyang)
   const wob = t > EV.s2_full && t < EV.s2_tip ? Math.sin((t - EV.s2_full) * 30) * 0.03 : 0;
   c.root.rotation.x = inQuad(fall) * (Math.PI / 2 - 0.12) + wob;
-  W.act('manabud', hero, face, t, { breathe: sk > 0 ? 0 : 1, blink: sk < 1 });
+  W.act('manabud', hero, face, t, { breathe: sk > 0 ? 0 : 1, blink: sk < 1 }); // act → groundFix: tumbang di atas aspal, tidak masuk
   if (sk > 0) {
     W.stone('manabud', sk);
     // serpihan batu di garis transformasi

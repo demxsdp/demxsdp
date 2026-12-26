@@ -44,7 +44,9 @@ function unitGeometry(variant, simple) {
     buildCart(vb, { color: CART_COLORS[variant % CART_COLORS.length], detail: false });
     seller(vb, shirt, skin, hat, false);
   }
-  return vb.build().children[0].geometry;
+  const m = vb.build().children[0];
+  m.geometry.userData.boxes = m.userData.boxes; // kotak tabrakan untuk QA
+  return m.geometry;
 }
 
 export const ARMY = { cols: 40, rows: 25, dx: 2.05, dz: 4.3, nearRows: 5 };
@@ -90,8 +92,9 @@ export function makeArmy() {
       for (const u of list) {
         if (hide && hide(u)) continue;
         const bob = Math.abs(Math.sin((t + u.ph) * 6)) * 0.05 * walk;
-        const lag = u.delay * 3 * walk;
-        _p.set(u.x * spreadIn, bob, u.z + Math.max(0, advance - lag));
+        // advance ≤ 0 = masih di belakang; baris belakang sedikit tertinggal (selisih antar-baris < celah antar-gerobak)
+        const lag = u.delay * 0.12 * Math.max(0, -advance);
+        _p.set(u.x * spreadIn, bob, u.z + advance - lag);
         _e.set(0, u.rot + Math.sin((t + u.ph) * 6) * 0.03 * walk, Math.sin((t + u.ph) * 3) * 0.02 * walk);
         _q.setFromEuler(_e);
         _m.compose(_p, _q, _s);

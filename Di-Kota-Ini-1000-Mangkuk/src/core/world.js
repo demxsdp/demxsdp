@@ -26,6 +26,28 @@ function skyTexture(stops) {
 export function createWorld() {
   const scene = new THREE.Scene();
   const town = makeTown();
+  // ---- tinggi permukaan tanah (jalan, trotoar, rumput, polisi tidur) dari kotak voxel kota
+  const GC = 4, gIdx = new Map();
+  for (const m of town.base.children) {
+    const bx = m.userData.boxes || [];
+    for (let i = 0; i < bx.length; i += 6) {
+      if (bx[i + 4] > 0.35 || bx[i + 4] < -0.5) continue; // hanya permukaan pijakan rendah
+      for (let gx = Math.floor(bx[i] / GC); gx <= Math.floor(bx[i + 3] / GC); gx++)
+        for (let gz = Math.floor(bx[i + 2] / GC); gz <= Math.floor(bx[i + 5] / GC); gz++) {
+          const k = gx * 7919 + gz; if (!gIdx.has(k)) gIdx.set(k, []); gIdx.get(k).push(bx[i], bx[i + 2], bx[i + 3], bx[i + 4], bx[i + 5]);
+        }
+    }
+  }
+  /** tinggi tanah tertinggi di (x,z) dalam radius r (m) */
+  const groundAt = (x, z, r = 0) => {
+    let g = 0;
+    for (let gx = Math.floor((x - r) / GC); gx <= Math.floor((x + r) / GC); gx++)
+      for (let gz = Math.floor((z - r) / GC); gz <= Math.floor((z + r) / GC); gz++) {
+        const a = gIdx.get(gx * 7919 + gz); if (!a) continue;
+        for (let i = 0; i < a.length; i += 5) if (x + r > a[i] && x - r < a[i + 2] && z + r > a[i + 1] && z - r < a[i + 4] && a[i + 3] > g) g = a[i + 3];
+      }
+    return g;
+  };
   const env = { town };
   scene.add(town.group);
   const TG = town.group;
@@ -110,10 +132,10 @@ export function createWorld() {
     board.material[0] = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 });
     board.position.y = 0.75; board.castShadow = true;
     const stick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.9, 0.04), new THREE.MeshStandardMaterial({ color: '#7a5236' }));
-    stick.position.set(-0.03, 0.4, 0);
+    stick.position.set(-0.03, 0.45, 0); // ujung bawah tepat di trotoar
     waitSign.add(board, stick);
-    waitSign.position.set(-6.35, 0.62, -3.5);
-    waitSign.rotation.z = -0.12;
+    waitSign.position.set(-6.2, 0.15, -3.95); // berdiri di depan bangku, tidak menembus dudukan
+    waitSign.rotation.z = -0.06;
     waitSign.visible = false;
     TG.add(waitSign);
   }
@@ -137,7 +159,7 @@ export function createWorld() {
   };
 
   const W = {
-    scene, env, town, hemi, cast, leader, sellers, citizens, allChars, cams, sky, SPOT,
+    groundAt, scene, env, town, hemi, cast, leader, sellers, citizens, allChars, cams, sky, SPOT,
     other, rift, riftHolder, stars, riftLight, fx, dust, debris, beams, glows, croc, bowls, army, bowlStack, carts, floaters, kidBench, ladle, tea, waitSign,
     /** reset state bersama sebelum setiap frame dievaluasi */
     reset() {
@@ -160,7 +182,7 @@ export function createWorld() {
       bowlStack.userData.setCount(0);
       for (const c of carts) { c.visible = false; c.rotation.set(0, 0, 0); }
       for (const f of floaters) { f.visible = false; f.rotation.set(0, 0, 0); }
-      kidBench.visible = false;
+      kidBench.visible = false; kidBench.scale.set(1, 1, 1);
       ladle.visible = false; tea.visible = false; waitSign.visible = false;
       town.heroCart.visible = true; town.heroBench.visible = true;
       for (const m of town.motors) m.visible = true;
@@ -178,7 +200,11 @@ export function createWorld() {
     /** tempatkan karakter (koordinat lokal kota) */
     put(key, pos, rotY = 0, scale = 1) {
       const c = allChars[key];
-      c.root.position.set(pos[0], pos[1], pos[2]);
+      // y dekat tanah (|y| ≤ 0.2) = berdiri/duduk di tanah → tempel ke permukaan sebenarnya (tidak tenggelam)
+      const grounded = Math.abs(pos[1]) <= 0.2;
+      const y = grounded ? groundAt(pos[0], pos[2], 0.15 * scale) : pos[1];
+      c.root.position.set(pos[0], y, pos[2]);
+      c.root.userData.grounded = grounded;
       c.root.rotation.y = rotY;
       c.root.scale.setScalar(scale);
       c.root.visible = true;
@@ -193,6 +219,27 @@ export function createWorld() {
       c.autoLayers(t, { breathe, blink });
       const sp = speakerAt(t);
       if (talk && sp && SPEAKER[sp] === key) c.talk(t, ampAt(t), c.faceState);
+      if (c.root.userData.grounded) this.groundFix(key);
+      return c;
+    },
+    /** angkat karakter bila ada bagian tubuh (kaki saat jongkok/lari, badan saat tumbang) di bawah permukaan tanah */
+    groundFix(key) {
+      const c = allChars[key];
+      if (!c._meshes) { c._meshes = []; c.root.traverse((o) => { if (o.isMesh) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); c._meshes.push(o); } }); }
+      c.root.updateWorldMatrix(true, true);
+      let minY = Infinity;
+      for (const m of c._meshes) {
+        if (!m.visible) continue;
+        const bb = m.geometry.boundingBox, e = m.matrixWorld.elements;
+        for (let i = 0; i < 8; i++) {
+          const x = i & 1 ? bb.max.x : bb.min.x, y = i & 2 ? bb.max.y : bb.min.y, z = i & 4 ? bb.max.z : bb.min.z;
+          const wy = e[1] * x + e[5] * y + e[9] * z + e[13];
+          if (wy < minY) minY = wy;
+        }
+      }
+      const tg = town.group.matrixWorld.elements[13];
+      const g = groundAt(c.root.position.x, c.root.position.z, 0.3) + tg;
+      if (minY < g) { c.root.position.y += g - minY; c.root.updateWorldMatrix(true, true); }
       return c;
     },
     cam(i) {

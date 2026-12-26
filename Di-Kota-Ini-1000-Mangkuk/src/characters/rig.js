@@ -37,7 +37,7 @@ export class CharacterRig {
     const root = this.root;
     const J = this.j;
     // hips joint sits at leg length
-    const legLen = P.legU + P.legL + 0.06;
+    const legLen = P.legU + P.legL + 0.1025; // alas sol tepat di y=0 (tidak tenggelam ke tanah)
     this.legLen = legLen;
     J.scaleRoot = joint('scaleRoot', root);
     J.hips = joint('hips', J.scaleRoot, 0, legLen, 0);
@@ -269,7 +269,7 @@ export class CharacterRig {
     d = Math.min(Math.max(d, Math.abs(a - b) + 1e-3), a + b - 1e-3);
     // pole into spine space
     _q1.copy(J.spine.getWorldQuaternion(_q2)).invert();
-    const pl = (pole ? _v3.copy(pole) : _v3.set(side === 'L' ? 0.4 : -0.4, -1, -0.3)).applyQuaternion(pole ? _q1 : _qI).normalize();
+    const pl = (pole ? _v3.copy(pole) : _v3.set(side === 'L' ? 0.8 : -0.8, -1, 0.05)).applyQuaternion(pole ? _q1 : _qI).normalize();
     const pPerp = pl.sub(dir.clone().multiplyScalar(pl.dot(dir))).normalize();
     const cosA = clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1);
     const alpha = Math.acos(cosA);

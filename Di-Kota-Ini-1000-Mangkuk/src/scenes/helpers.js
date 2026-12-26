@@ -17,16 +17,20 @@ export function holdBowl(W, key, bowlIdx, { fwd = 0.42, up = null, side = 0, til
   const hy = c.j.hips.position.y;
   const baseUp = up ?? hy + 0.32;
   const yy = baseUp + lift * 0.3;
+  // jarak minimum dari badan/kepala agar mangkuk (Ø0.30) tidak menembus dada atau wajah
+  const P = c.def.prop, neckY = hy + 0.08 + P.torsoH;
+  const minF = (yy + 0.17 > neckY ? P.head[2] / 2 : P.torsoD / 2) + 0.19;
+  const fz = Math.max(fwd + lift * 0.04, minF);
   c.root.updateWorldMatrix(true, true);
-  const pos = c.root.localToWorld(v.set(side, yy, fwd - lift * 0.12));
+  const pos = c.root.localToWorld(v.set(side, yy, fz));
   b.visible = true;
   b.position.copy(W.town.group.worldToLocal(pos.clone()));
   b.rotation.set(tilt, c.root.rotation.y, 0);
   b.scale.setScalar(c.root.scale.x);
   const s = c.root.scale.x;
   const q = c.root.getWorldQuaternion(new THREE.Quaternion());
-  c.reach('L', pos.clone().add(v2.set(0.16 * s, 0.06 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
-  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-0.16 * s, 0.06 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
+  c.reach('L', pos.clone().add(v2.set(0.205 * s, 0.07 * s, 0).applyQuaternion(q)), null, [0, -70, 0]);
+  if (!oneHand) c.reach('R', pos.clone().add(v2.set(-0.205 * s, 0.07 * s, 0).applyQuaternion(q)), null, [0, 70, 0]);
   c.setHands(0.55, oneHand ? 0.3 : 0.55);
   return b;
 }

@@ -10,6 +10,7 @@ import { holdBowl, bubble, headScreen, blockText, gesture } from './helpers.js';
 import { placeArmy, MPOS } from './s09_pasukan.js';
 import { cosmicAura } from './s10_mangkuk.js';
 import { dustPuffs } from '../effects/powers.js';
+import { SIT_Y } from '../environments/props.js';
 
 const v = new THREE.Vector3();
 const _c = new THREE.Color();
@@ -50,16 +51,18 @@ export default function s12(t, W, sc) {
     const b = new THREE.Vector3(MPOS[0], 0, MPOS[2] - 1.2);
     W.kidBench.visible = true;
     W.kidBench.position.copy(b);
+    W.kidBench.position.y = W.groundAt(b.x, b.z, 1.2);
     W.kidBench.rotation.y = 0;
+    W.kidBench.scale.set(1.55, 1, 1); // bangku panjang: tiga orang duduk tanpa saling tembus
     const seat = (key, dx, i) => {
       W.put(key, [b.x + dx, 0, b.z + 0.12], 0);
       const laugh = Math.abs(Math.sin(t * 7 + i * 1.7));
-      W.act(key, combine(POSES.sit, { seatY: 0.5, head: [8 - laugh * 14, 0, 0], spine: [6, 0, 0] }), { smile: 1, squint: 0.5, eyeOpen: 0.5 + laugh * 0.2, mouthOpen: 0.2 + laugh * 0.35, brL: 0.4, brR: 0.4, mouthW: 1.15 }, t);
-      holdBowl(W, key, i, { fwd: 0.34, lift: 0.25 + laugh * 0.15 });
+      W.act(key, combine(POSES.sit, { seatY: SIT_Y, head: [8 - laugh * 14, 0, 0], spine: [6, 0, 0] }), { smile: 1, squint: 0.5, eyeOpen: 0.5 + laugh * 0.2, mouthOpen: 0.2 + laugh * 0.35, brL: 0.4, brR: 0.4, mouthW: 1.15 }, t);
+      holdBowl(W, key, i, { fwd: 0.5, lift: 0.2 + laugh * 0.12 });
     };
-    seat('manabud', -0.6, 1);
-    seat('manamas', 0.05, 0);
-    seat('manazi', 0.66, 2);
+    seat('manabud', -0.92, 1);
+    seat('manamas', 0, 0);
+    seat('manazi', 0.92, 2);
     cosmicAura(W, t, 0.15, W.cast.manamas.root.position);
     // pemimpin & penjual berdiri di sekitar, ikut makan
     W.put('leader', [b.x - 1.5, 0, b.z + 0.9], 0.7);

@@ -10,6 +10,7 @@ import { clamp, outCubic, inOutSine, outBack, mulberry32, snoise } from '../anim
 import { blockText, popText, shakeAt, headScreen } from './helpers.js';
 import { dustPuffs, fireStream, powerBurst } from '../effects/powers.js';
 import { benchSit } from './s05_manamas.js';
+import { SIT_Y } from '../environments/props.js';
 
 const v = new THREE.Vector3();
 const _c = new THREE.Color();
@@ -36,8 +37,11 @@ export function incursionMood(W, t, dark, open, { otherY = 105, chaos = 1, float
     W.floaters.forEach((f, i) => {
       f.visible = true;
       const [x, z] = spots[i];
-      f.position.set(x + Math.sin(t * 0.8 + i) * 0.5, (1.5 + i * 1.1 + Math.sin(t * 1.3 + i) * 0.6) * chaos, z);
-      f.rotation.set(t * 0.4 + i, t * 0.3 * (i % 2 ? 1 : -1), t * 0.2 + i);
+      // terangkat setinggi diagonal benda dulu, baru berputar → sudut benda tidak pernah masuk ke aspal
+      if (f.userData.diag === undefined) { const bb = new THREE.Box3().setFromObject(f, true); f.userData.diag = bb.getSize(new THREE.Vector3()).length() + 0.1; }
+      const up = clamp(chaos * 4), spin = clamp(chaos * 4 - 1);
+      f.position.set(x + Math.sin(t * 0.8 + i) * 0.5 * spin, W.groundAt(x, z) + f.userData.diag * up + (1.5 + i * 1.1 + Math.sin(t * 1.3 + i) * 0.6) * chaos, z);
+      f.rotation.set((t * 0.4 + i) * spin, t * 0.3 * (i % 2 ? 1 : -1) * spin, (t * 0.2 + i) * spin);
     });
     // bongkahan aspal/puing naik berputar menuju retakan
     const R = mulberry32(77);
@@ -70,7 +74,7 @@ export default function s08(t, W, sc) {
     const up = clamp((t - sc.start - 0.3) / 0.4);
     benchSit(W, 'manamas', t, { brL: 0.7 * up, brR: 0.7 * up, lookY: up, pupil: 1 - up * 0.3, smile: 0.1 - up * 0.4, mouthOpen: up * 0.3 }, { extra: { head: [-30 * up, 0, 0] } });
     W.waitSign.visible = true;
-    cam.eval([{ t0: sc.start, t1: EV.s8_crack, from: { p: [-2.95, 1.42, -2.95], l: [-6.4, 1.05, -2.95], fov: 45 }, to: { p: [-3.3, 1.3, -2.9], l: [-6.4, 1.2, -2.95], fov: 44 }, shake: 0.008 }], t);
+    cam.eval([{ t0: sc.start, t1: EV.s8_crack, from: { p: [-2.95, 1.42, -3.45], l: [-6.4, 1.05, -3.45], fov: 45 }, to: { p: [-3.3, 1.3, -3.4], l: [-6.4, 1.2, -3.45], fov: 44 }, shake: 0.008 }], t);
   } else if (t < EV.s8_heroes) {
     // ---------------------------------------------- B. retakan + kota terbalik turun (wide)
     const wide = t > EV.s8_collide - 0.25;
@@ -90,7 +94,7 @@ export default function s08(t, W, sc) {
     const c = W.put('manabud', P, 0);
     W.act('manabud', combine(POSES.stand, { shL: [-10, 0, 85], shR: [-10, 0, -85], elL: [0, 0, 0], elR: [0, 0, 0], hipL: [0, 0, 10], hipR: [0, 0, -10], handL: 'open', handR: 'open' }), { brAng: 0.6, brL: 0.1, brR: 0.1, smile: -0.2, eyeOpen: 1, lookY: 0.6 }, t, { blink: false });
     W.stone('manabud', 1);
-    [['cit0', [0.3, 0, -16.8], 0.1], ['cit4', [1.3, 0, -16.9], -0.1], ['cit2', [0.8, 0, -17.4], 0]].forEach(([k, p, r]) => {
+    [['cit0', [-0.05, 0, -17.0], 0.1], ['cit4', [1.65, 0, -17.0], -0.1], ['cit2', [0.8, 0, -17.8], 0]].forEach(([k, p, r]) => {
       W.put(k, p, r);
       W.act(k, combine(POSES.panic, { spine: [25, 0, 0], head: [-10, 0, 0], hy: -0.25, knL: [40, 0, 0], knR: [40, 0, 0], hipL: [-30, 0, 0], hipR: [-30, 0, 0] }), 'panic', t);
     });
@@ -109,17 +113,18 @@ export default function s08(t, W, sc) {
     const cr = W.croc;
     cr.visible = true;
     const z = -20 + d * 7;
-    cr.position.set(-1.2, 0, z);
+    cr.position.set(-1.2, 0.05, z); // kaki yang berayun tidak masuk ke aspal
     cr.rotation.set(0, 0.25, 0);
     const ud = cr.userData;
-    ud.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 18 + i * 1.6) * 0.5; });
+    ud.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 18 + i * 1.6) * 0.38; });
     ud.tail.forEach((s, i) => { s.rotation.y = Math.sin(t * 12 - i * 0.7) * 0.3; });
     ud.jawU.rotation.x = -0.7;
     cr.updateWorldMatrix(true, true);
-    [['cit1', [0.0, 0.55, -0.15]], ['cit5', [0.0, 0.55, -0.75]]].forEach(([k, lp]) => {
+    // duduk menyamping di punggung buaya, kaki menjuntai di sisi kanan (tidak menembus badan buaya)
+    [['cit1', [0.24, 0.66 + 0.105 - SIT_Y, 0.05]], ['cit5', [0.24, 0.66 + 0.105 - SIT_Y, -0.72]]].forEach(([k, lp]) => {
       const p = cr.localToWorld(new THREE.Vector3(...lp));
-      W.put(k, p.toArray(), 0.25);
-      W.act(k, combine(POSES.sit, { seatY: 0.05, spine: [10, 0, 0], shL: [-10, 0, 120], shR: [-10, 0, -120], elL: [-20, 0, 0], elR: [-20, 0, 0], handL: 'open', handR: 'open' }), k === 'cit1' ? 'excited' : 'panic', t);
+      W.put(k, p.toArray(), 0.25 + Math.PI / 2);
+      W.act(k, combine(POSES.sit, { seatY: SIT_Y, spine: [6, 0, 0], shL: [-10, 0, 120], shR: [-10, 0, -120], elL: [-20, 0, 0], elR: [-20, 0, 0], handL: 'open', handR: 'open' }), k === 'cit1' ? 'excited' : 'panic', t);
     });
     const mouth = cr.localToWorld(new THREE.Vector3(0, 0.6, 1.75));
     fireStream(W.fx, mouth, new THREE.Vector3(0.15, 0.85, 0.5).normalize(), d + 0.3, 0.55, 7, 4.0);

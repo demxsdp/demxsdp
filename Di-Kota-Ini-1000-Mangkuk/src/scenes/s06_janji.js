@@ -7,6 +7,7 @@ import { POSES, combine } from '../animations/poses.js';
 import { clamp, outBack, outCubic } from '../animations/easing.js';
 import { bubble, headScreen, blockText, nameCard, gesture } from './helpers.js';
 import { powerBurst } from '../effects/powers.js';
+import { SIT_Y } from '../environments/props.js';
 
 const KID = 0.72;
 const v = new THREE.Vector3();
@@ -39,7 +40,7 @@ export default function s06(t, W, sc) {
   W.put('manamas', [b.x + 0.12, b.y, b.z + 0.3], Math.PI / 2, KID);
   const pinky = clamp((t - EV.s6_pinky) / 0.35);
   const excited = t > EV.s6_promise + 0.2;
-  W.act('manamas', combine(POSES.sit, { seatY: 0.66, hipL: [-86, 0, 8], hipR: [-86, 0, -8], shL: [-12, 0, 10], elL: [-30, 0, 0], head: [-4, -20, 0] }),
+  W.act('manamas', combine(POSES.sit, { seatY: SIT_Y / KID, hipL: [-86, 0, 8], hipR: [-86, 0, -8], shL: [-12, 0, 10], elL: [-30, 0, 0], head: [-4, -20, 0] }),
     excited ? { smile: 1, mouthOpen: 0.4, brL: 0.7, brR: 0.7, pupil: 1.3, squint: 0.1, lookX: -0.4 } : { smile: 0.5, brL: 0.3, brR: 0.3, pupil: 1.2, lookX: -0.6 }, t);
   // Manaput kecil berdiri di depan bangku
   const mp = W.put('manaput', [b.x + 0.95, b.y, b.z - 0.55], -1.0, KID);
@@ -59,9 +60,9 @@ export default function s06(t, W, sc) {
   }
   // kamera
   if (t < EV.s6_pinky - 0.05) {
-    cam.eval([{ t0: sc.start, t1: EV.s6_pinky, from: { p: [-5.2, 1.15, 0.9], l: [-6.05, 0.75, -2.9], fov: 46 }, to: { p: [-5.35, 1.1, 0.5], l: [-6.05, 0.8, -2.9], fov: 44 } }], t);
+    cam.eval([{ t0: sc.start, t1: EV.s6_pinky, from: { p: [-5.2, 1.15, 0.4], l: [-6.05, 0.75, -3.4], fov: 46 }, to: { p: [-5.35, 1.1, 0.0], l: [-6.05, 0.8, -3.4], fov: 44 } }], t);
   } else {
-    cam.eval([{ t0: EV.s6_pinky - 0.05, t1: sc.end, from: { p: [-5.35, 1.0, -0.6], l: [-6.0, 0.88, -2.9], fov: 44 }, to: { p: [-5.45, 0.98, -0.85], l: [-6.0, 0.9, -2.9], fov: 42 } }], t);
+    cam.eval([{ t0: EV.s6_pinky - 0.05, t1: sc.end, from: { p: [-5.35, 1.0, -1.1], l: [-6.0, 0.88, -3.4], fov: 44 }, to: { p: [-5.45, 0.98, -1.35], l: [-6.0, 0.9, -3.4], fov: 42 } }], t);
   }
   out.views.push({ camera: cam.cam, background: W.sky.sepia });
   out.overlay = (ctx) => {

@@ -172,12 +172,17 @@ export function motor(color = '#e2443a') {
 }
 
 // ---------------------------------------------------------------- bangku kayu
+/** tinggi permukaan dudukan bangku (setinggi lutut karakter) */
+export const BENCH_SEAT = 0.34;
+/** seatY pose duduk agar paha (tebal 0.2) tepat di atas dudukan, bukan menembus */
+export const SIT_Y = BENCH_SEAT + 0.105;
 export function bench() {
   const vb = new VoxelBuilder();
-  for (const x of [-0.75, 0.75]) for (const z of [-0.18, 0.18]) vb.box(x, 0, z, 0.08, 0.42, 0.08, '#6b4a2a');
-  for (let i = 0; i < 3; i++) vb.box(0, 0.42, -0.16 + i * 0.16, 1.8, 0.05, 0.13, '#b07a45', { jitter: 0.08 });
-  for (let i = 0; i < 2; i++) vb.box(0, 0.62 + i * 0.16, -0.26, 1.8, 0.1, 0.04, '#b07a45', { jitter: 0.08 });
-  for (const x of [-0.75, 0.75]) vb.box(x, 0.42, -0.26, 0.06, 0.5, 0.05, '#6b4a2a');
+  const h = BENCH_SEAT - 0.05;
+  for (const x of [-0.75, 0.75]) for (const z of [-0.18, 0.18]) vb.box(x, 0, z, 0.08, h, 0.08, '#6b4a2a');
+  for (let i = 0; i < 3; i++) vb.box(0, h, -0.16 + i * 0.16, 1.8, 0.05, 0.13, '#b07a45', { jitter: 0.08 });
+  for (let i = 0; i < 2; i++) vb.box(0, h + 0.2 + i * 0.16, -0.3, 1.8, 0.1, 0.04, '#b07a45', { jitter: 0.08 });
+  for (const x of [-0.75, 0.75]) vb.box(x, h, -0.3, 0.06, 0.5, 0.05, '#6b4a2a');
   return vb.build();
 }
 

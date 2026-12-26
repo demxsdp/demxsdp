@@ -62,6 +62,7 @@ export class VoxelBuilder {
   constructor() {
     this.std = { pos: [], col: [], nor: [], idx: [] };
     this.emi = { pos: [], col: [], nor: [], idx: [] };
+    this.std.boxes = []; this.emi.boxes = [];
   }
   box(x, y, z, w, h, d, color, o = {}) {
     const L = o.emissive ? this.emi : this.std;
@@ -73,6 +74,7 @@ export class VoxelBuilder {
     }
     const ao = o.ao ?? 0.22; // gelapkan vertex bawah (kontak)
     const x0 = x - w / 2, x1 = x + w / 2, y0 = y, y1 = y + h, z0 = z - d / 2, z1 = z + d / 2;
+    L.boxes.push(x0, y0, z0, x1, y1, z1); // kotak tabrakan (dipakai alat QA dev/collide.cjs)
     const faces = [
       [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0]],
       [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0]],
@@ -113,10 +115,12 @@ export class VoxelBuilder {
     if (this.std.pos.length) {
       const m = new THREE.Mesh(this._geo(this.std), material);
       m.castShadow = cast; m.receiveShadow = receive;
+      m.userData.boxes = this.std.boxes;
       grp.add(m);
     }
     if (this.emi.pos.length) {
       const m = new THREE.Mesh(this._geo(this.emi), VC_EMISSIVE);
+      m.userData.boxes = this.emi.boxes;
       grp.add(m);
     }
     return grp;
