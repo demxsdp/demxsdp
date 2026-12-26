@@ -57,7 +57,7 @@ export default function s05(t, W, sc) {
     W.put('manamas', M, Math.PI / 2);
     const ring = [
       ['manabud', [-3.45, 0.15, -1.15]], ['manazi', [-3.6, 0.15, -3.1]], ['sel0', [-4.05, 0.15, -0.05]],
-      ['cit1', [-4.55, 0.15, -3.75]], ['sel4', [-5.0, 0.15, -1.0]], ['cit4', [-5.6, 0.15, -2.75]],
+      ['cit1', [-4.55, 0.15, -3.75]], ['cit4', [-5.62, 0.15, -2.72]], // sisi belakang dibatasi etalase & dinding warung
     ];
     const span = EV.s5_refuse - EV.s5_offers - 0.2;
     ring.forEach(([k, p], i) => {
